@@ -141,7 +141,7 @@ kbd{
 .welcome__foot{
   position:absolute;left:0;right:0;bottom:clamp(14px,2vw,24px);
   z-index:3;text-align:center;
-  font-size:11px;letter-spacing:.42em;color:rgba(255,240,222,.5);
+  font-size:11px;letter-spacing:.42em;color:rgba(255,244,230,.68);
 }
 
 /* ── 登录 ─────────────────────────────────────────────── */
@@ -316,12 +316,20 @@ kbd{
 .record__head{max-width:600px;margin-bottom:clamp(18px,2.4vw,28px)}
 .record__title{line-height:1.45}
 .record__sheet{
-  position:relative;
+  position:relative;isolation:isolate;
   padding:clamp(20px,2.8vw,36px);
   border-radius:38px;
   background:linear-gradient(168deg,rgba(255,252,247,.9),rgba(252,242,232,.82));
   border:1px solid rgba(255,255,255,.62);
   box-shadow:0 40px 80px -60px rgba(44,34,78,.9), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.record__sheet::after{
+  content:"";position:absolute;inset:-14px;z-index:-1;
+  border-radius:52px;
+  background:linear-gradient(168deg,rgba(255,252,247,.9),rgba(252,242,232,.82));
+  filter:blur(22px);
+  opacity:.95;
+  pointer-events:none;
 }
 .moodrow{
   display:flex;align-items:flex-start;justify-content:space-between;

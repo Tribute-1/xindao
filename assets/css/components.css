@@ -21,6 +21,15 @@
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   opacity:.14;mix-blend-mode:multiply;pointer-events:none;
 }
+/* 纸片的"边"不是切线，是一层同色的柔光：纸的边缘化进天空里 */
+.paper::after{
+  content:"";position:absolute;inset:-12px;z-index:-2;
+  border-radius:calc(var(--r-xl) + 12px);
+  background:linear-gradient(168deg,#FFFDF8,#FDF6EC 46%,FAEEDF);
+  filter:blur(18px);
+  opacity:.95;
+  pointer-events:none;
+}
 .paper--flush{padding:0;overflow:hidden}
 .paper--tight{padding:clamp(18px,2vw,24px)}
 .paper--air{background:rgba(255,252,246,.55);backdrop-filter:blur(14px);box-shadow:0 20px 40px -34px rgba(46,36,86,.7), inset 0 1px 0 rgba(255,255,255,.75)}

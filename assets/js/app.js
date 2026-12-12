@@ -73,6 +73,7 @@
   function buildChrome(route) {
     const act = activeNav(route);
     railEl.innerHTML = `
+      <span class="rail__glow" aria-hidden="true"></span>
       <a class="brand" href="#/home" aria-label="心岛首页">
         ${brandMark('brand__mark')}
         <span class="brand__text">
