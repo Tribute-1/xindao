@@ -72,8 +72,8 @@ body[data-sky="night"]{
   --on-sky:#FFF7EC;
   --on-sky-2:rgba(255,247,236,.72);
   --on-sky-3:rgba(255,247,236,.45);
-  --g1:#262456;--g2:#3B3478;--g3:#584C92;--g4:#7E63A2;
-  --g5:#A87FA8;--g6:#DCAEB6;--g7:#F7DFCE;
+  --g1:#1B1A44;--g2:#2C2A66;--g3:#4A3F86;--g4:#6E5798;
+  --g5:#9A6F9E;--g6:#D49FAC;--g7:#F6DCC8;
   --corner:#131136;--corner-a:rgba(23,21,60,.96);--corner-b:rgba(23,21,60,0);
   --warm:#E8A9B8;--cream:#F8E3D2;
 }
@@ -281,25 +281,6 @@ body[data-sky="night"] .cloud--6{opacity:.42}
   position:relative;
 }
 body[data-chrome="none"] .stage{margin-left:0;padding:0}
-
-/* 仪表盘坐进去的那片光：天空由外向内慢慢变成可信的纸面 */
-body[data-chrome="full"] .stage::before{
-  content:"";position:fixed;top:0;bottom:0;left:var(--rail-w);right:0;
-  z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(138% 116% at 46% 44%,
-      rgba(255,251,245,.88) 0%,
-      rgba(255,249,242,.84) 30%,
-      rgba(255,247,239,.62) 48%,
-      rgba(255,246,238,.32) 63%,
-      rgba(255,245,237,.1) 77%,
-      rgba(255,244,236,0) 90%);
-}
-
-/* 以画为主的页面，这层光要退到后面去，别把画洗掉 */
-body[data-route="home"] .stage::before,
-body[data-route="recorded"] .stage::before,
-body[data-route="unlock"] .stage::before{opacity:.38}
 
 /* 从屏幕底部升起来的雾：纸片不是"贴"在天空上，而是浮在云里 */
 body[data-chrome="full"] .stage::after{

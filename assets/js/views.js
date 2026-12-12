@@ -153,44 +153,38 @@
 
   /* ── 首屏 ────────────────────────────────────────────── */
   function welcome() {
-    return `<div class="p-welcome">
+  return `
+    <div class="p-welcome">
       <div class="welcome__veil"></div>
       <div class="welcome__text">
         <div class="welcome__logowrap">
-          <svg class="welcome__ring" viewBox="0 0 440 230" aria-hidden="true">
+          <svg class="welcome__ring" viewBox="0 0 460 240" aria-hidden="true">
             <defs>
               <linearGradient id="ringGrad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#F7D492" stop-opacity="0"/>
-                <stop offset="38%" stop-color="#F7D492" stop-opacity=".9"/>
-                <stop offset="100%" stop-color="#FFE9BC" stop-opacity=".3"/>
+                <stop offset="0" stop-color="#F3D9A4" stop-opacity="0"/>
+                <stop offset=".45" stop-color="#F6DFAF" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#F9EFD6" stop-opacity="0"/>
               </linearGradient>
             </defs>
-            <ellipse cx="220" cy="115" rx="206" ry="96" fill="none"
-              stroke="url(#ringGrad)" stroke-width="1.7"
-              stroke-dasharray="1160 110" stroke-dashoffset="150"
-              transform="rotate(-9 220 115)"/>
+            <path d="M28 178C104 98 214 40 330 58c48 8 84 30 110 60" fill="none" stroke="url(#ringGrad)" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
           <h1 class="welcome__logo">心岛</h1>
-          <span class="welcome__logo-star">✦</span>
         </div>
-        <p class="welcome__kicker">情绪日记 × 会生长的浮岛</p>
-        <p class="welcome__tagline">把情绪，种进岛屿里</p>
-        <p class="welcome__meta">记录一次心情，岛上天色会变、花会开、灯会亮。<br>所有内容只留在这台设备上。</p>
+        <p class="welcome__kicker">AI 智能体 × 心理关怀</p>
+        <p class="welcome__tagline">把情绪种进岛屿</p>
+        <p class="welcome__meta">18–30 岁青年的轻量心理关怀互动网站</p>
         <div class="welcome__actions">
-          <a class="welcome__btn welcome__btn--primary" href="#/login">登录</a>
-          <a class="welcome__btn welcome__btn--paper" href="#/login/register">注册</a>
+          <a class="welcome__btn welcome__btn--primary" href="#/home">进入我的岛屿</a>
+          <a class="welcome__btn welcome__btn--paper" href="#/login">切换账号</a>
         </div>
-        <a class="welcome__browse" href="#/home">先逛逛这座岛 ${icon('arrowRight')}</a>
       </div>
-      <div class="welcome__art">
-        ${art('island-login', { float: true, glow: true, sparks: sparks(), alt: '漂浮在夜空里的心岛' })}
-      </div>
-      <div class="welcome__foot">在「心岛」与更好的自己相遇</div>
-    </div>`;
-  }
+      <img class="welcome__floor" src="assets/art/paint-cloud-a.png" alt="" aria-hidden="true">
+      <div class="welcome__art">${art('island-windmill', { float: true, glow: true, sparks: sparks(), alt: '漂浮在夜空里的风车岛' })}</div>
+    </div>
+  `;
+}
 
-  /* ── 登录 ────────────────────────────────────────────── */
-  function login(mode) {
+function login(mode) {
     const isReg = mode === 'register';
     return `<div class="p-login">
       <div class="login__art">${art('island-login', { float: true, slow: true, glow: true, sparks: sparks() })}</div>
