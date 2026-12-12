@@ -282,6 +282,25 @@ body[data-sky="night"] .cloud--6{opacity:.42}
 }
 body[data-chrome="none"] .stage{margin-left:0;padding:0}
 
+/* 仪表盘坐进去的那片光：天空由外向内慢慢变成可信的纸面 */
+body[data-chrome="full"] .stage::before{
+  content:"";position:fixed;top:0;bottom:0;left:var(--rail-w);right:0;
+  z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(138% 116% at 46% 44%,
+      rgba(255,251,245,.88) 0%,
+      rgba(255,249,242,.84) 30%,
+      rgba(255,247,239,.62) 48%,
+      rgba(255,246,238,.32) 63%,
+      rgba(255,245,237,.1) 77%,
+      rgba(255,244,236,0) 90%);
+}
+
+/* 以画为主的页面，这层光要退到后面去，别把画洗掉 */
+body[data-route="home"] .stage::before,
+body[data-route="recorded"] .stage::before,
+body[data-route="unlock"] .stage::before{opacity:.38}
+
 /* 从屏幕底部升起来的雾：纸片不是"贴"在天空上，而是浮在云里 */
 body[data-chrome="full"] .stage::after{
   content:"";position:fixed;left:0;right:0;bottom:-6vh;height:46vh;
