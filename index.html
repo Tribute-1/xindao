@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心岛 · 把情绪，种进岛屿里</title>
+<meta name="description" content="心岛是一本会生长的情绪日记：每次记录一种心情，岛上的天气、花草和房子都会跟着改变。">
+<meta name="theme-color" content="#3A3672">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-mood="calm" data-sky="night" data-chrome="none" data-route="welcome">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="sky" aria-hidden="true">
+  <div class="sky__base"></div>
+  <div class="sky__paint" aria-hidden="true">
+    <img class="paint paint--stars" src="assets/art/paint-stars.png" alt="">
+    <img class="paint paint--d" src="assets/art/paint-cloud-d.png" alt="">
+    <img class="paint paint--b" src="assets/art/paint-cloud-b.png" alt="">
+    <img class="paint paint--c" src="assets/art/paint-cloud-c.png" alt="">
+    <img class="paint paint--a" src="assets/art/paint-cloud-a.png" alt="">
+  </div>
+  <div class="sky__blob sky__blob--1"></div>
+  <div class="sky__blob sky__blob--2"></div>
+  <div class="sky__blob sky__blob--3"></div>
+  <div class="sky__blob sky__blob--4"></div>
+  <div class="sky__blob sky__blob--5"></div>
+  <div class="sky__tint"></div>
+  <div class="sky__stars" id="stars"></div>
+  <div class="sky__grain"></div>
+  <div class="sky__vignette"></div>
+</div>
+
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="主导航"></aside>
+  <div class="stage">
+    <header class="topbar" id="topbar"></header>
+    <main class="view" id="main" tabindex="-1"></main>
+    <footer class="footnote" id="footnote"></footer>
+  </div>
+</div>
+
+<div id="modal-root" class="modal-root" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- organic edge for painted washes -->
+    <filter id="wc" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.017" numOctaves="3" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- chalky paper edge, used on vellum panels -->
+    <filter id="torn" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.024 0.031" numOctaves="4" seed="3" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="0.7"/>
+    </filter>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE9B8" stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#F7C978" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#F7C978" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/views.js"></script>
+<script src="assets/js/views2.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
